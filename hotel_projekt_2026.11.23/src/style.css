@@ -1,50 +1,10 @@
-@import url('https://googleapis.com');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
-:root {
-  --harmonia-green: #133a2c;
-  --harmonia-green-hover: #0d291f;
-  --harmonia-cream: #f2f0ea;
-  --harmonia-bg: #f8f8f5;
-}
 
 body {
-  font-family: 'Inter', sans-serif;
-  background-color: var(--harmonia-bg);
-  color: #1f2937;
-}
-
-.serif-font {
-  font-family: 'Playfair Display', serif;
-}
-
-.bg-harmonia {
-  background-color: var(--harmonia-green) !important;
-}
-
-.bg-cream {
-  background-color: var(--harmonia-cream) !important;
-}
-
-.text-harmonia {
-  color: var(--harmonia-green) !important;
-}
-
-.btn-harmonia {
-  background-color: var(--harmonia-green);
-  color: #fff;
-  border: none;
-  font-weight: 600;
-}
-
-.btn-harmonia:hover {
-  background-color: var(--harmonia-green-hover);
-  color: #fff;
-}
-
-.section-tag {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #6b7280;
+  font-family: "Inter", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  font-style: normal;
 }
