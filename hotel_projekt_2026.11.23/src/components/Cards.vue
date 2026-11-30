@@ -1,15 +1,43 @@
 <script setup>
-import { ref } from 'vue';
-const rooms = ref([
-  { id: 101, type: 'EGYÁGYAS', capacity: 1, price: '18 500', status: 'Szabad', icon: 'bi-person' },
-  { id: 102, type: 'EGYÁGYAS', capacity: 1, price: '18 500', status: 'Szabad', icon: 'bi-person' },
-  { id: 103, type: 'KÉTÁGYAS', capacity: 2, price: '28 900', status: 'Szabad', icon: 'bi-people' },
-  { id: 104, type: 'KÉTÁGYAS', capacity: 2, price: '28 900', status: 'Szabad', icon: 'bi-people' },
-  { id: 201, type: 'KÉTÁGYAS', capacity: 2, price: '31 900', status: 'Szabad', icon: 'bi-people' },
-  { id: 202, type: 'LAKOSZTÁLY', capacity: 4, price: '52 900', status: 'Szabad', icon: 'bi-stars' },
-  { id: 203, type: 'LAKOSZTÁLY', capacity: 4, price: '56 900', status: 'Szabad', icon: 'bi-stars' },
-  { id: 301, type: 'LAKOSZTÁLY', capacity: 6, price: '74 900', status: 'Szabad', icon: 'bi-stars' },
-]);
+import { computed } from 'vue';
+import { hotelState } from '../state/state';
+
+const store = hotelState();
+
+const getRoomIcon = (type) => {
+  switch (type) {
+    case 'egyágyas':
+      return 'bi-person';
+    case 'kétágyas':
+      return 'bi-people';
+    case 'lakosztály':
+      return 'bi-stars';
+    default:
+      return 'bi-door-closed';
+  }
+};
+
+
+const rooms = computed(() => {
+  const allRooms = store.getRooms();
+  const allBookings = store.getBookings();
+
+  return allRooms.map((room) => {
+    const roomNumber = room.getRoomNumber();
+    const type = room.getType();
+
+    const isBooked = allBookings.some((b) => b.getRoomNumber() === roomNumber);
+
+    return {
+      id: roomNumber,
+      type: type,
+      capacity: room.getCapacity(),
+      price: room.getPrice().toLocaleString('hu-HU'),
+      icon: getRoomIcon(type),
+      status: isBooked ? 'Foglalt' : 'Szabad',
+    };
+  });
+});
 </script>
 
 <template>
@@ -19,7 +47,7 @@ const rooms = ref([
         <div v-for="room in rooms" :key="room.id" class="col-12 col-sm-6 col-lg-3">
           <div class="room-card h-100 d-flex flex-column justify-content-between">
             <div>
-                <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-3">
                 <div class="room-icon">
                   <i :class="['bi', room.icon]"></i>
                 </div>

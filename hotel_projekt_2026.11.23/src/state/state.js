@@ -16,11 +16,11 @@ export const hotelState = defineStore("hotelState", () => {
     ])
 
     const bookings = ref([
-        new Booking("Kiss János", 101, "2026-12-01", "2026-12-04", 1, 1),
-        new Booking("Nagy Anna", 103, "2026-12-02", "2026-12-05", 2, 2),
-        new Booking("Szabó Péter", 301, "2026-12-03", "2026-12-07", 4, 3),
-        new Booking("Tóth Eszter", 102, "2026-12-05", "2026-12-08", 1, 4),
-        new Booking("Varga Gábor", 201, "2026-12-10", "2026-12-12", 2, 5)
+        new Booking("Kiss János", 303, "2026-12-01", "2026-12-04", 1, 1),
+        new Booking("Nagy Anna", 203, "2026-12-02", "2026-12-05", 2, 2),
+        new Booking("Szabó Péter", 369, "2026-12-03", "2026-12-07", 4, 3),
+        new Booking("Tóth Eszter", 204, "2026-12-05", "2026-12-08", 1, 4),
+        new Booking("Varga Gábor", 305, "2026-12-10", "2026-12-12", 2, 5)
     ])
 
     function getRooms() {

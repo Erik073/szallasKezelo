@@ -33,10 +33,10 @@ import Form from './components/Form.vue';
 
               <a href="#uj-foglalas" class="btn btn-new-booking ms-lg-2">
                 <i class="bi bi-plus-lg me-1"></i>
-               + Új foglalás
+               +  Új foglalás
               </a>
             </div>
-          </div>
+          </div> 
         </div>
       </nav>
 
