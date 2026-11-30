@@ -4,19 +4,6 @@ import { hotelState } from '../state/state';
 
 const store = hotelState();
 
-const getRoomIcon = (type) => {
-  switch (type) {
-    case 'egyágyas':
-      return 'bi-person';
-    case 'kétágyas':
-      return 'bi-people';
-    case 'lakosztály':
-      return 'bi-stars';
-    default:
-      return 'bi-door-closed';
-  }
-};
-
 
 const rooms = computed(() => {
   const allRooms = store.getRooms();
@@ -33,7 +20,6 @@ const rooms = computed(() => {
       type: type,
       capacity: room.getCapacity(),
       price: room.getPrice().toLocaleString('hu-HU'),
-      icon: getRoomIcon(type),
       status: isBooked ? 'Foglalt' : 'Szabad',
     };
   });
@@ -48,9 +34,6 @@ const rooms = computed(() => {
           <div class="room-card h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="room-icon">
-                  <i :class="['bi', room.icon]"></i>
-                </div>
                 <span class="status-badge" :class="room.status === 'Szabad' ? 'status-free' : 'status-busy'">
                   <span class="status-dot"></span>
                   {{ room.status }}
