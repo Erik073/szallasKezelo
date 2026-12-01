@@ -24,6 +24,13 @@ const rooms = computed(() => {
     };
   });
 });
+
+const emit = defineEmits(['book-room']);
+
+const bookRoom = (room) => {
+  if (room.status !== 'Szabad') return;
+  emit('book-room', room.id);
+};
 </script>
 
 <template>
@@ -51,7 +58,7 @@ const rooms = computed(() => {
                   {{ room.price }} Ft <small>/ éj</small>
                 </span>
               </div>
-              <a href="#uj-foglalas" class="btn btn-book w-100" :class="{ disabled: room.status !== 'Szabad' }">
+              <a href="#uj-foglalas" class="btn btn-book w-100" :class="{ disabled: room.status !== 'Szabad' }" @click.prevent="bookRoom(room)">
                 Szoba foglalása
               </a>
             </div>

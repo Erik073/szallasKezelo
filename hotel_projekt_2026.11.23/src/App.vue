@@ -1,8 +1,41 @@
 <script setup>
+import { nextTick, ref } from 'vue';
 import Active from './components/Active.vue';
 import Cards from './components/Cards.vue';
 import Filter from './components/Filter.vue';
 import Form from './components/Form.vue';
+import { hotelState } from './state/state';
+
+const store = hotelState();
+const formRef = ref(null);
+
+const handleEditBooking = async (bookingId) => {
+  await nextTick();
+
+  const booking = store.getBookings().find((item) => item.getId() == bookingId);
+  if (!booking) return;
+
+  formRef.value?.startEdit(booking);
+  document.querySelector('#uj-foglalas')?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+};
+
+const handleBookRoom = async (roomNumber) => {
+  await nextTick();
+
+    const roomSelect = document.querySelector('#roomSelect');
+  if (roomSelect) {
+    roomSelect.value = String(roomNumber);
+    roomSelect.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  document.querySelector('#uj-foglalas')?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+};
 </script>
 
 <template>
@@ -11,10 +44,6 @@ import Form from './components/Form.vue';
       <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
           <a class="navbar-brand d-flex align-items-center gap-3" href="#">
-            <div class="brand-icon">
-              <i class="bi bi-buildings"></i>
-            </div>
-
             <div class="d-flex flex-column">
               <span class="brand-title">Harmónia</span>
               <span class="brand-subtitle">HOTEL RECEPCIÓ</span>
@@ -88,9 +117,9 @@ import Form from './components/Form.vue';
 
     <main class="flex-grow-1 main-content">
       <Filter />
-      <Cards />
-      <Form />
-      <Active />
+      <Cards @book-room="handleBookRoom" />
+      <Form ref="formRef" />
+      <Active @edit-booking="handleEditBooking" />
     </main>
 
     <footer class="footer-section mt-auto">

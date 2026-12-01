@@ -1,7 +1,76 @@
 <script setup>
-import { ref } from 'vue';
+import { computed } from 'vue';
+import { hotelState } from '../state/state';
 
+const store = hotelState();
 
+const emit = defineEmits(['edit-booking']);
+
+const formatDate = (dateString) => {
+  if (!dateString) return '';
+  const [year, month, day] = dateString.split('-');
+  return `${year}.${month}.${day}.`;
+};
+
+const getNights = (checkIn, checkOut) => {
+  const start = new Date(`${checkIn}T00:00:00`);
+  const end = new Date(`${checkOut}T00:00:00`);
+  const difference = end - start;
+  return Number.isFinite(difference) ? Math.max(0, Math.round(difference / 86400000)) : 0;
+};
+
+const getStatus = (checkIn, checkOut) => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const start = new Date(`${checkIn}T00:00:00`);
+  const end = new Date(`${checkOut}T00:00:00`);
+
+  if (today < start) return 'Közelgő';
+  if (today >= end) return 'Befejezett';
+  return 'Bent tartózkodik';
+};
+
+const bookings = computed(() => {
+  return store.getFilteredBookings('').map((booking) => {
+    const room = store.getRooms().find(
+      (item) => item.getRoomNumber() === booking.getRoomNumber()
+    );
+    const nights = getNights(booking.getCheckIn(), booking.getCheckOut());
+    const roomPrice = room ? room.getPrice() : 0;
+
+    return {
+      id: booking.getId(),
+      guestName: booking.getGuestName(),
+      contact: `${booking.getGuestsCount()} vendég`,
+      roomNumber: booking.getRoomNumber(),
+      roomType: room ? room.getType() : 'Ismeretlen szobatípus',
+      checkIn: formatDate(booking.getCheckIn()),
+      checkOut: formatDate(booking.getCheckOut()),
+      nights,
+      totalPrice: `${(roomPrice * nights).toLocaleString('hu-HU')} Ft`,
+      status: getStatus(booking.getCheckIn(), booking.getCheckOut()),
+    };
+  });
+});
+
+const removeBooking = (id) => {
+  store.deleteBooking(id);
+};
+
+const editBooking = (id) => {
+  emit('edit-booking', id);
+};
+
+const getBadgeClass = (status) => {
+  if (status === 'Bent tartózkodik') {
+    return 'bg-success-subtle text-success border-success-subtle';
+  }
+  if (status === 'Közelgő') {
+    return 'bg-warning-subtle text-warning-emphasis border-warning-subtle';
+  }
+  return 'bg-secondary-subtle text-secondary border-secondary-subtle';
+};
 </script>
 
 <template>
@@ -68,9 +137,14 @@ import { ref } from 'vue';
                   </span>
                 </td>
                 <td class="pe-4 py-3 text-end">
+                  <button type="button" class="btn btn-sm btn-light border btn-edit me-2" title="Foglalás módosítása"
+                    @click="editBooking(booking.id)">
+                    Módosítás
+                  </button>
                   <button type="button" class="btn btn-sm btn-light border btn-delete" title="Foglalás törlése"
                     @click="removeBooking(booking.id)">
-                    <i class="bi bi-trash3"></i>
+
+                    Törlés
                   </button>
                 </td>
               </tr>
@@ -116,6 +190,17 @@ import { ref } from 'vue';
 .btn-delete:hover {
   background-color: #dc3545;
   border-color: #dc3545;
+  color: #fff;
+}
+
+.btn-edit {
+  color: #0d6efd;
+  transition: all 0.2s ease;
+}
+
+.btn-edit:hover {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
   color: #fff;
 }
 </style>
